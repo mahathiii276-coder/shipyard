@@ -3,9 +3,8 @@ export interface Product {
   name: string;
   tagline: string;
   price: number;
-  category: "Sneakers" | "Audio" | "Wearables" | "Gadgets";
-  emoji: string;
-  accent: string;
+  category: string;
+  image: string;
   description: string;
   specs: string[];
 }
@@ -14,77 +13,65 @@ export const products: Product[] = [
   {
     id: "wave-runner",
     name: "Wave Runner",
-    tagline: "Everyday running sneakers built for long miles.",
+    tagline: "Move freely. Go further.",
     price: 129,
-    category: "Sneakers",
-    emoji: "👟",
-    accent: "#6c8cff",
-    description:
-      "A lightweight daily trainer with a springy foam midsole and a breathable knit upper.",
-    specs: ["Knit upper", "Foam midsole", "320g per shoe", "Unisex sizing"],
-  },
-  {
-    id: "trail-blazer",
-    name: "Trail Blazer",
-    tagline: "Grippy off-road shoes for rough terrain.",
-    price: 149,
-    category: "Sneakers",
-    emoji: "🥾",
-    accent: "#4f7cff",
-    description:
-      "Built for muddy paths and rocky trails with deep lugs and a sturdy toe guard.",
-    specs: ["Deep lug sole", "Toe guard", "Water-resistant", "All-terrain grip"],
+    category: "Footwear",
+    image: "/products/wave-runner.jpg",
+    description: "Comfortable running shoes made for daily use and long walks.",
+    specs: ["Lightweight design", "Breathable material", "Flexible sole"],
   },
   {
     id: "pulse-buds",
     name: "Pulse Buds",
-    tagline: "Wireless earbuds with deep, clean bass.",
+    tagline: "Sound without limits.",
     price: 89,
     category: "Audio",
-    emoji: "🎧",
-    accent: "#a06cff",
-    description:
-      "Compact earbuds with active noise cancellation and an eight-hour battery.",
-    specs: ["Active noise cancel", "8h battery", "USB-C case", "IPX4 sweatproof"],
+    image: "/products/pulse-buds.jpg",
+    description: "Wireless earbuds with clear sound and a compact charging case.",
+    specs: ["Bluetooth connection", "Touch controls", "Long battery life"],
   },
   {
-    id: "echo-speaker",
-    name: "Echo Speaker",
-    tagline: "A pocket speaker that fills a room.",
-    price: 59,
-    category: "Audio",
-    emoji: "🔊",
-    accent: "#8854ff",
-    description:
-      "Small enough to toss in a backpack, loud enough for study sessions or outdoor hangouts.",
-    specs: ["360° sound", "12h playtime", "Bluetooth 5.3", "Lanyard loop"],
-  },
-  {
-    id: "time-keeper",
-    name: "Time Keeper",
-    tagline: "A smartwatch that tracks everything.",
-    price: 199,
+    id: "smart-watch",
+    name: "Smart Watch",
+    tagline: "Stay connected.",
+    price: 159,
     category: "Wearables",
-    emoji: "⌚",
-    accent: "#2bb673",
-    description:
-      "Tracks steps, workouts, sleep, and daily goals with a bright screen.",
-    specs: ["7-day battery", "Step & sleep tracker", "50m water-resistant", "Swappable strap"],
+    image: "/products/smart-watch.jpg",
+    description: "A smart watch to track your activity and daily routine.",
+    specs: ["Activity tracking", "Heart rate monitor", "Water resistant"],
   },
   {
-    id: "clip-cam",
-    name: "Clip Cam",
-    tagline: "A tiny action camera for any adventure.",
-    price: 119,
+    id: "mini-drone",
+    name: "Mini Drone",
+    tagline: "See the world differently.",
+    price: 199,
     category: "Gadgets",
-    emoji: "📷",
-    accent: "#ff7a45",
-    description:
-      "Clips onto bags or shirts to capture smooth video hands-free.",
-    specs: ["4K video", "Pocket size", "Magnetic clip", "USB-C fast charge"],
+    image: "/products/mini-drone.jpg",
+    description: "A compact drone for fun flights and aerial photos.",
+    specs: ["Compact design", "HD camera", "Easy controls"],
+  },
+  {
+    id: "street-sneakers",
+    name: "Street Sneakers",
+    tagline: "Your style. Your streets.",
+    price: 109,
+    category: "Footwear",
+    image: "/products/street-sneakers.jpg",
+    description: "Everyday sneakers that match comfort with street style.",
+    specs: ["Soft cushioning", "Durable upper", "Rubber outsole"],
+  },
+  {
+    id: "boom-speaker",
+    name: "Boom Speaker",
+    tagline: "Bring the beat.",
+    price: 119,
+    category: "Audio",
+    image: "/products/boom-speaker.jpg",
+    description: "A portable speaker made for music at home or outdoors.",
+    specs: ["Portable design", "Wireless audio", "Rechargeable battery"],
   },
 ];
 
 export function getProduct(id: string): Product | undefined {
-  return products.find((p) => p.id === id);
+  return products.find((product) => product.id === id);
 }
