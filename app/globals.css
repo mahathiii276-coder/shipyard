@@ -4,3 +4,18 @@
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
   gap: 1.1rem;
 }
+
+.card-art,
+.detail-art {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-art {
+  aspect-ratio: 4 / 3;
+}
+
+.detail-art {
+  aspect-ratio: 4 / 3;
+  min-height: 300px;
+}
