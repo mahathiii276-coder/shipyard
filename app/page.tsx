@@ -1,34 +1,48 @@
-// app/page.tsx
+
 import type { Metadata } from "next";
+import LazyProductSpecsGuide from "./components/LazyProductSpecsGuide";
 import ProductCard from "./components/ProductCard";
 import { products } from "./data/products";
 
 export const metadata: Metadata = {
-  title: "ShipYard",
-  description: "Gear for people who build, run, and explore.",
+  title: "Explore Products | ShipYard",
+  description:
+    "Discover ShipYard's collection of footwear, audio, wearables, and gadgets, with details to help find your next everyday essential.",
 };
 
-export default function HomePage() {
+export default function Home() {
   return (
     <main className="container">
       <header className="hero">
-        <h1 className="hero-title">ShipYard</h1>
-        <p className="hero-sub">Gear for people who build, run, and explore.</p>
+        <p className="eyebrow">THE FUTURE OF SHOPPING</p>
+        <h1>Find your next favourite thing.</h1>
+        <p>
+          Explore our collection of useful gadgets, everyday essentials,
+          and products made for your lifestyle.
+        </p>
       </header>
 
-      <section>
-        <div className="section-head">
-          <h2 className="section-title">All products</h2>
-          <span className="section-count">{products.length} items</span>
+      <section className="catalog">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">OUR COLLECTION</p>
+            <h2>Explore products</h2>
+          </div>
+          <span>{products.length} products</span>
         </div>
 
-        {/* One card per product, straight from the data. */}
-        <div className="grid">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+        <div className="product-grid">
+          {products.map((product, index) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              priority={index === 0}
+            />
           ))}
         </div>
       </section>
+
+      <LazyProductSpecsGuide />
     </main>
   );
 }
